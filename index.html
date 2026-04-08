@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relic Foundry Incremental</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="ui-scale-100">
+    <header class="topbar panel">
+      <div>
+        <h1>Relic Foundry</h1>
+        <p class="subtitle">Forge fragments into world-scale relics.</p>
+      </div>
+      <div class="resource-summary">
+        <div><span>Fragments:</span> <strong id="fragmentsValue">0</strong></div>
+        <div><span>Fragments / sec:</span> <strong id="fpsValue">0</strong></div>
+        <div><span>Echo Shards:</span> <strong id="prestigeValue">0</strong></div>
+        <div><span>Insight:</span> <strong id="insightValue">0</strong></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="left-column">
+        <div class="panel center-panel">
+          <h2>Main Relic</h2>
+          <button id="mainButton" class="main-button" aria-label="Forge fragment">
+            <span id="mainButtonSkin" class="skin-view skin-default">⬢</span>
+          </button>
+          <p class="center-note">Click to forge +<span id="clickPowerValue">1</span> fragments.</p>
+          <div class="milestone-bar-wrap" data-tooltip="Prestige progress toward your next Echo Shard.">
+            <div id="prestigeProgressLabel">Next Echo Shard: 0%</div>
+            <div class="milestone-bar"><div id="prestigeProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="panel tab-panel">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="buildingsTab">Producers</button>
+            <button class="tab-btn" data-tab="upgradesTab">Upgrades</button>
+            <button class="tab-btn" data-tab="skinsTab">Relic Skins</button>
+            <button class="tab-btn" data-tab="prestigeTab">Prestige</button>
+            <button class="tab-btn" data-tab="insightTab">Insight Lab</button>
+          </div>
+          <div class="tab-content active" id="buildingsTab"></div>
+          <div class="tab-content" id="upgradesTab"></div>
+          <div class="tab-content" id="skinsTab"></div>
+          <div class="tab-content" id="prestigeTab"></div>
+          <div class="tab-content" id="insightTab"></div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <div class="panel">
+          <h3>Achievements</h3>
+          <div id="achievementsList" class="list"></div>
+        </div>
+        <div class="panel">
+          <h3>Statistics</h3>
+          <div id="statsList" class="stats-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Settings</h3>
+          <div class="settings-grid">
+            <label>UI Scale
+              <select id="uiScaleSelect">
+                <option value="85">85%</option>
+                <option value="100" selected>100%</option>
+                <option value="115">115%</option>
+                <option value="130">130%</option>
+              </select>
+            </label>
+            <label>Number Format
+              <select id="numberFormatSelect">
+                <option value="scientific">Scientific</option>
+                <option value="engineering">Engineering</option>
+                <option value="mixed" selected>Mixed</option>
+              </select>
+            </label>
+            <label>Autosave
+              <select id="autosaveSelect">
+                <option value="on" selected>On</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label>Sound (placeholder)
+              <select id="soundSelect">
+                <option value="off" selected>Off</option>
+                <option value="on">On</option>
+              </select>
+            </label>
+          </div>
+          <div class="settings-actions">
+            <button id="saveNowBtn">Save now</button>
+            <button id="exportSaveBtn">Export</button>
+            <button id="importSaveBtn">Import</button>
+            <button id="hardResetBtn" class="danger">Hard Reset</button>
+          </div>
+          <textarea id="saveTransferText" placeholder="Exported save appears here. Paste save then click Import."></textarea>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
